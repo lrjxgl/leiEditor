@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeiEditor 富文本编辑器示例</title>
+    <link rel="stylesheet" href="/src/styles/lei-editor.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+        }
+        
+        .demo-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .editor-container {
+            margin-bottom: 20px;
+        }
+        
+        .button-group {
+            margin-bottom: 20px;
+        }
+        
+        .button-group button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .button-group button:hover {
+            background-color: #45a049;
+        }
+        
+        .button-group button.secondary {
+            background-color: #2196F3;
+        }
+        
+        .button-group button.secondary:hover {
+            background-color: #0b7dda;
+        }
+        
+        .button-group button.danger {
+            background-color: #f44336;
+        }
+        
+        .button-group button.danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .code-block {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .result-container {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .result-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+        
+        .tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .tab.active {
+            border-bottom-color: #4CAF50;
+            color: #4CAF50;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .config-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .form-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 5px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
+        
+        .notification {
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .notification.success {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+        }
+        
+        .notification.error {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebccd1;
+        }
+        
+        .notification.info {
+            background-color: #d9edf7;
+            color: #31708f;
+            border: 1px solid #bce8f1;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .button-group button {
+                display: block;
+                width: 100%;
+                margin-right: 0;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                text-align: center;
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LeiEditor 富文本编辑器示例</h1>
+        
+        <div id="notification" class="notification"></div>
+        
+        <div class="demo-section">
+            <div class="demo-title">基本编辑器</div>
+            <div class="editor-container">
+                <div id="editor1"></div>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="getContent1()">获取内容</button>
+                <button onclick="setContent1()">设置内容</button>
+                <button onclick="appendContent1()">追加内容</button>
+                <button onclick="clearContent1()" class="danger">清空内容</button>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('preview1', this)">预览</div>
+                <div class="tab" onclick="switchTab('html1', this)">HTML</div>
+                <div class="tab" onclick="switchTab('text1', this)">纯文本</div>
+            </div>
+            
+            <div class="result-container">
+                <div id="preview1" class="tab-content active"></div>
+                <div id="html1" class="tab-content">
+                    <div class="code-block"></div>
+                </div>
+                <div id="text1" class="tab-content">
+                    <div class="code-block"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <div class="demo-title">自定义配置编辑器</div>
+            
+            <div class="config-form">
+                <div class="form-group">
+                    <label for="height">高度</label>
+                    <input type="text" id="height" value="300px">
+                </div>
+                
+                <div class="form-group">
+                    <label for="theme">主题</label>
+                    <select id="theme">
+                        <option value="default">默认</option>
+                        <option value="dark">暗色</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="placeholder">占位符</label>
+                    <input type="text" id="placeholder" value="请输入内容...">
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="readonly">
+                    <label for="readonly">只读模式</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="module-basic" checked>
+                    <label for="module-basic">基础格式</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="module-alignment" checked>
+                    <label for="module-alignment">对齐方式</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="module-list" checked>
+                    <label for="module-list">列表</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="module-heading" checked>
+                    <label for="module-heading">标题</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="module-color" checked>
+                    <label for="module-color">颜色</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="module-media" checked>
+                    <label for="module-media">媒体</label>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="module-other" checked>
+                    <label for="module-other">其他</label>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="applyConfig()" class="secondary">应用配置</button>
+                <button onclick="resetConfig()">重置配置</button>
+            </div>
+            
+            <div class="editor-container">
+                <div id="editor2"></div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <div class="demo-title">使用说明</div>
+            <pre class="code-block">
+// 基本使用
+const editor = new LeiEditor({
+    container: '#editor',
+    content: '初始内容',
+    uploadUrl: '/backend/upload'
+});
+
+// 获取内容
+const content = editor.getContent();
+
+// 设置内容
+editor.setContent('<p>新内容</p>');
+
+// 追加内容
+editor.appendContent('<p>追加的内容</p>');
+
+// 清空内容
+editor.clearContent();
+
+// 设置主题
+editor.setTheme('dark');
+
+// 设置高度
+editor.setHeight('300px');
+
+// 启用/禁用编辑器
+editor.setReadonly(true);
+
+// 启用/禁用模块
+editor.enableModule('media', false);
+
+// 销毁编辑器
+editor.destroy();
+</pre>
+        </div>
+    </div>
+    
+    <script src="/src/lei-editor.js"></script>
+    <script>
+        // 初始化编辑器1
+        let editor1 = new LeiEditor({
+            container: '#editor1',
+            content: '<h2>欢迎使用 LeiEditor</h2><p>这是一个功能丰富的富文本编辑器，支持以下功能：</p><ul><li>文本格式化（粗体、斜体、下划线等）</li><li>文本对齐</li><li>列表</li><li>标题</li><li>颜色设置</li><li>媒体上传（图片、音频、视频）</li><li>链接插入</li><li>表格插入</li><li>代码块</li><li>撤销/重做</li><li>全屏模式</li></ul>',
+            uploadUrl: '/backend/upload',
+            onChange: function(content) {
+                console.log('内容变化:', content);
+            },
+            onUpload: function(data) {
+                showNotification(`文件上传成功: ${data.file.name}`, 'success');
+            }
+        });
+        
+        // 初始化编辑器2
+        let editor2 = new LeiEditor({
+            container: '#editor2',
+            content: '<p>这是一个自定义配置的编辑器</p>',
+            uploadUrl: '/backend/upload',
+            height: '300px'
+        });
+        
+        // 获取内容1
+        function getContent1() {
+            const content = editor1.getContent();
+            updateResults(content);
+            showNotification('内容已获取', 'info');
+        }
+        
+        // 设置内容1
+        function setContent1() {
+            const content = '<h3>新设置的内容</h3><p>这是通过API设置的内容。</p>';
+            editor1.setContent(content);
+            updateResults(content);
+            showNotification('内容已设置', 'success');
+        }
+        
+        // 追加内容1
+        function appendContent1() {
+            const content = '<p>这是追加的内容。</p>';
+            editor1.appendContent(content);
+            getContent1();
+            showNotification('内容已追加', 'success');
+        }
+        
+        // 清空内容1
+        function clearContent1() {
+            editor1.clearContent();
+            updateResults('');
+            showNotification('内容已清空', 'info');
+        }
+        
+        // 更新结果显示
+        function updateResults(content) {
+            document.getElementById('preview1').innerHTML = content;
+            document.querySelector('#html1 .code-block').textContent = content;
+            document.querySelector('#text1 .code-block').textContent = editor1.getTextContent();
+        }
+        
+        // 切换标签页
+        function switchTab(tabId, tabElement) {
+            // 移除所有活动状态
+            const tabs = tabElement.parentNode.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            const contents = tabElement.parentNode.parentNode.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // 添加活动状态
+            tabElement.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+        
+        // 应用配置
+        function applyConfig() {
+            // 销毁旧编辑器
+            editor2.destroy();
+            
+            // 获取配置
+            const height = document.getElementById('height').value;
+            const theme = document.getElementById('theme').value;
+            const placeholder = document.getElementById('placeholder').value;
+            const readonly = document.getElementById('readonly').checked;
+            
+            const modules = {
+                basic: document.getElementById('module-basic').checked,
+                alignment: document.getElementById('module-alignment').checked,
+                list: document.getElementById('module-list').checked,
+                heading: document.getElementById('module-heading').checked,
+                color: document.getElementById('module-color').checked,
+                media: document.getElementById('module-media').checked,
+                other: document.getElementById('module-other').checked
+            };
+            
+            // 创建新编辑器
+            editor2 = new LeiEditor({
+                container: '#editor2',
+                content: '<p>这是一个自定义配置的编辑器</p>',
+                uploadUrl: '/backend/upload',
+                height: height,
+                theme: theme,
+                placeholder: placeholder,
+                readonly: readonly,
+                modules: modules
+            });
+            
+            showNotification('配置已应用', 'success');
+        }
+        
+        // 重置配置
+        function resetConfig() {
+            document.getElementById('height').value = '300px';
+            document.getElementById('theme').value = 'default';
+            document.getElementById('placeholder').value = '请输入内容...';
+            document.getElementById('readonly').checked = false;
+            
+            document.getElementById('module-basic').checked = true;
+            document.getElementById('module-alignment').checked = true;
+            document.getElementById('module-list').checked = true;
+            document.getElementById('module-heading').checked = true;
+            document.getElementById('module-color').checked = true;
+            document.getElementById('module-media').checked = true;
+            document.getElementById('module-other').checked = true;
+            
+            applyConfig();
+        }
+        
+        // 显示通知
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification ' + type;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // 初始化结果显示
+        updateResults(editor1.getContent());
+    </script>
+</body>
+</html>

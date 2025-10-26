@@ -1,0 +1,8 @@
+{
+  "name": "lei-editor",
+  "version": "1.0.0",
+  "description": "一个功能丰富的HTML富文本编辑器，支持图片、音频、视频上传，可定制模块，兼容PC和移动端",
+  "main": "src/lei-editor.js",
+  "author": "LeiEditor",
+  "license": "MIT"
+}

@@ -1,0 +1,1415 @@
+/**
+ * LeiEditor - 富文本编辑器样式
+ * 支持响应式设计，兼容PC和移动端
+ */
+
+/* 基础样式 */
+.lei-editor {
+    position: relative;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    overflow: hidden;
+}
+
+/* 工具栏样式 */
+.lei-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #ddd;
+    user-select: none;
+}
+
+.lei-editor-toolbar-group {
+    display: flex;
+    align-items: center;
+    margin-right: 5px;
+}
+
+.lei-editor-toolbar-separator {
+    width: 1px;
+    height: 20px;
+    background-color: #ccc;
+    margin: 0 5px;
+}
+
+.lei-editor-toolbar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 1px;
+    padding: 0;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.lei-editor-toolbar-button:hover {
+    background-color: #e9e9e9;
+    border-color: #ccc;
+}
+
+.lei-editor-toolbar-button:active {
+    background-color: #d9d9d9;
+    border-color: #bbb;
+}
+
+.lei-editor-toolbar-button-active {
+    background-color: #d1e7ff;
+    border-color: #b3d9ff;
+}
+
+.lei-editor-toolbar-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lei-editor-toolbar-button:disabled:hover {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* 标题下拉框样式 */
+.lei-editor-heading-dropdown {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    margin: 1px;
+    padding: 0 8px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    color: #333;
+    min-width: 80px;
+}
+
+.lei-editor-heading-dropdown:hover {
+    background-color: #e9e9e9;
+    border-color: #ccc;
+}
+
+.lei-editor-heading-dropdown:focus {
+    outline: none;
+    border-color: #b3d9ff;
+    box-shadow: 0 0 0 2px rgba(179, 217, 255, 0.3);
+}
+
+/* 工具栏图标 */
+.lei-editor-icon {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 图标样式 - 使用SVG作为背景 */
+.lei-editor-icon-bold {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-italic {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-underline {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M12 17c3.31 0 6-2.69 6-6V3h-2.5v8c0 1.93-1.57 3.5-3.5 3.5S8.5 12.93 8.5 11V3H6v8c0 3.31 2.69 6 6 6zm-7 2v2h14v-2H5z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-strikethrough {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M10 19h4v-3h-4v3zM5 4v3h5v3h4V7h5V4H5zM3 14h18v-2H3v2z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-superscript {
+    background-image: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+.lei-editor-icon-superscript::before {
+    content: "上";
+}
+
+.lei-editor-icon-subscript {
+    background-image: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+.lei-editor-icon-subscript::before {
+    content: "下";
+}
+
+.lei-editor-icon-left {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M15 15H3v2h12v-2zm0-8H3v2h12V7zM3 13h18v-2H3v2zm0 8h18v-2H3v2zM3 3v2h18V3H3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-center {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M7 15v2h10v-2H7zm-4 6h18v-2H3v2zm0-8h18v-2H3v2zm4-6v2h10V7H7zM3 3v2h18V3H3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-right {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M3 21h18v-2H3v2zm6-4h12v-2H9v2zm-6-4h18v-2H3v2zm6-4h12V7H9v2zM3 3v2h18V3H3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-justify {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M3 21h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18v-2H3v2zm0-4h18V7H3v2zm0-6v2h18V3H3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-ordered {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M2 17h20v2H2zm1-15v2h2V3H3zm2 4H3v2h2V7zm0 4H3v2h2v-2zm3-6h14v2H8V5zm0 4h14v2H8V9zm0 4h14v2H8v-2z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-unordered {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M4 10.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm0-6c-.83 0-1.5.67-1.5 1.5S3.17 7.5 4 7.5 5.5 6.83 5.5 6 4.83 4.5 4 4.5zm0 12c-.83 0-1.5.68-1.5 1.5s.68 1.5 1.5 1.5 1.5-.68 1.5-1.5-.67-1.5-1.5-1.5zM7 19h14v-2H7v2zm0-6h14v-2H7v2zm0-8v2h14V5H7z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-h1 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M5 4v3h5.5v12h3V7H19V4z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-h2 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M5 4v3h5.5v12h3V7H19V4H5zm0 6h4v6h3v-6h4v-3h-4V7h-3v3H5v3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-h3 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M5 4v3h5.5v12h3V7H19V4H5zm7 5h4v6h3V9h4V6h-4V3h-3v3h-4v3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-h4 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M5 4v3h5.5v12h3V7H19V4H5zm7 4h4v4h3V8h4V5h-4V2h-3v3h-4v3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-h5 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M5 4v3h5.5v12h3V7H19V4H5zm7 3h4v2h3V7h4V4h-4V2h-3v2h-4v3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-h6 {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M5 4v3h5.5v12h3V7H19V4H5zm7 2h4v1h3V6h4V3h-4V2h-3v1h-4v3z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-foreColor {
+    background-image: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+.lei-editor-icon-foreColor::before {
+    content: "文";
+}
+
+.lei-editor-icon-backColor {
+    background-image: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    border: 1px solid #333;
+    border-radius: 2px;
+    width: 14px;
+    height: 14px;
+}
+
+.lei-editor-icon-backColor::before {
+    content: "文";
+}
+
+.lei-editor-icon-source {
+    background-image: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+.lei-editor-icon-source::before {
+    content: "源";
+}
+
+.lei-editor-icon-image {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-video {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-audio {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-file {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-link {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-table {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-code {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-undo {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-redo {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.lei-editor-icon-fullscreen {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath d='M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* 编辑区域样式 */
+.lei-editor-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.lei-editor-content {
+    min-height: 200px;
+    padding: 12px;
+    outline: none;
+    overflow: auto;
+    word-wrap: break-word;
+    line-height: 1.6;
+}
+
+.lei-editor-content:focus {
+    background-color: #fff;
+}
+
+.lei-editor-content[contenteditable="false"] {
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+}
+
+/* 占位符样式 */
+.lei-editor-content:empty::before {
+    content: attr(data-placeholder);
+    color: #999;
+    pointer-events: none;
+}
+
+/* 状态栏样式 */
+.lei-editor-statusbar {
+    padding: 5px 10px;
+    background-color: #f8f8f8;
+    border-top: 1px solid #ddd;
+    font-size: 12px;
+    color: #666;
+    text-align: right;
+}
+
+/* 上传进度样式 */
+.lei-editor-upload-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.lei-editor-upload-progress-bar {
+    width: 80%;
+    height: 4px;
+    background-color: #ddd;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.lei-editor-upload-progress-bar::after {
+    content: '';
+    display: block;
+    width: 30%;
+    height: 100%;
+    background-color: #4CAF50;
+    animation: progress 1.5s infinite ease-in-out;
+}
+
+@keyframes progress {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(350%);
+    }
+}
+
+/* 对话框样式 */
+.lei-editor-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.lei-editor-dialog-content {
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow: auto;
+}
+
+.lei-editor-dialog-content h3 {
+    margin: 0;
+    padding: 15px 20px;
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+}
+
+.lei-editor-dialog-form {
+    padding: 20px;
+}
+
+.lei-editor-dialog-form-item {
+    margin-bottom: 15px;
+}
+
+.lei-editor-dialog-form-item:last-child {
+    margin-bottom: 0;
+}
+
+.lei-editor-dialog-form-item label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.lei-editor-dialog-input,
+.lei-editor-dialog-select,
+.lei-editor-dialog-textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.lei-editor-dialog-input:focus,
+.lei-editor-dialog-select:focus,
+.lei-editor-dialog-textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.lei-editor-dialog-textarea {
+    resize: vertical;
+    font-family: monospace;
+}
+
+.lei-editor-dialog-buttons {
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+.lei-editor-dialog-button {
+    padding: 6px 12px;
+    margin-left: 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #f8f8f8;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.lei-editor-dialog-button:hover {
+    background-color: #e9e9e9;
+}
+
+.lei-editor-dialog-button-confirm {
+    background-color: #4CAF50;
+    color: white;
+    border-color: #4CAF50;
+}
+
+.lei-editor-dialog-button-confirm:hover {
+    background-color: #45a049;
+}
+
+/* 源码编辑对话框样式 */
+.lei-editor-source-dialog .lei-editor-dialog-content {
+    max-width: 900px;
+    width: 95%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.lei-editor-source-dialog .lei-editor-dialog-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+}
+
+.lei-editor-source-dialog .lei-editor-dialog-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.lei-editor-source-dialog .lei-editor-dialog-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.lei-editor-source-dialog .lei-editor-dialog-close:hover {
+    background-color: #e0e0e0;
+    color: #666;
+}
+
+.lei-editor-source-dialog .lei-editor-dialog-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    min-height: 400px;
+}
+
+.lei-editor-source-dialog .source-editor-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+
+.lei-editor-source-dialog .source-editor-textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 400px;
+    height: auto;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre;
+    overflow: auto;
+    border: none;
+    border-radius: 0;
+    padding: 20px;
+    margin: 0;
+    background-color: #f8f8f8;
+    color: #333;
+    box-sizing: border-box;
+    resize: none;
+}
+
+.lei-editor-source-dialog .source-editor-textarea:focus {
+    background-color: #fff;
+    outline: none;
+    box-shadow: inset 0 0 5px rgba(76, 175, 80, 0.3);
+}
+
+.lei-editor-source-dialog .lei-editor-dialog-footer {
+    flex-shrink: 0;
+    background-color: #f9f9f9;
+    border-top: 1px solid #eee;
+    padding: 15px 20px;
+    text-align: right;
+}
+
+.lei-editor-dialog-button-format {
+    background-color: #2196F3;
+    color: white;
+    border-color: #2196F3;
+}
+
+.lei-editor-dialog-button-format:hover {
+    background-color: #1976D2;
+}
+
+/* 全屏样式 */
+.lei-editor-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+}
+
+.lei-editor-fullscreen .lei-editor-container {
+    flex: 1;
+    height: calc(100% - 40px - 30px);
+}
+
+.lei-editor-fullscreen .lei-editor-content {
+    height: 100%;
+}
+
+/* 暗色主题 */
+.lei-editor-theme-dark {
+    background-color: #2d2d2d;
+    color: #f0f0f0;
+    border-color: #444;
+}
+
+.lei-editor-theme-dark .lei-editor-toolbar {
+    background-color: #333;
+    border-bottom-color: #444;
+}
+
+.lei-editor-theme-dark .lei-editor-toolbar-button:hover {
+    background-color: #444;
+    border-color: #555;
+}
+
+.lei-editor-theme-dark .lei-editor-toolbar-button:active {
+    background-color: #555;
+    border-color: #666;
+}
+
+.lei-editor-theme-dark .lei-editor-toolbar-button-active {
+    background-color: #1a5490;
+    border-color: #2c6cb0;
+}
+
+.lei-editor-theme-dark .lei-editor-content {
+    background-color: #2d2d2d;
+    color: #f0f0f0;
+}
+
+.lei-editor-theme-dark .lei-editor-content:empty::before {
+    color: #888;
+}
+
+.lei-editor-theme-dark .lei-editor-statusbar {
+    background-color: #333;
+    border-top-color: #444;
+    color: #aaa;
+}
+
+.lei-editor-theme-dark .lei-editor-dialog-content {
+    background-color: #333;
+    color: #f0f0f0;
+}
+
+.lei-editor-theme-dark .lei-editor-dialog-content h3 {
+    border-bottom-color: #444;
+}
+
+.lei-editor-theme-dark .lei-editor-dialog-form-item label {
+    color: #f0f0f0;
+}
+
+.lei-editor-theme-dark .lei-editor-dialog-input,
+.lei-editor-theme-dark .lei-editor-dialog-select,
+.lei-editor-theme-dark .lei-editor-dialog-textarea {
+    background-color: #444;
+    border-color: #555;
+    color: #f0f0f0;
+}
+
+.lei-editor-theme-dark .lei-editor-dialog-buttons {
+    border-top-color: #444;
+}
+
+.lei-editor-theme-dark .lei-editor-dialog-button {
+    background-color: #444;
+    border-color: #555;
+    color: #f0f0f0;
+}
+
+.lei-editor-theme-dark .lei-editor-dialog-button:hover {
+    background-color: #555;
+}
+
+/* 图片编辑对话框样式 */
+.lei-editor-image-edit-dialog .lei-editor-dialog-content {
+    max-width: 600px;
+}
+
+.lei-editor-image-edit-dialog .lei-editor-dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 颜色选择器对话框样式 */
+.lei-editor-color-picker-dialog .lei-editor-dialog-content {
+    max-width: 400px;
+}
+
+.lei-editor-color-picker-preview {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.lei-editor-color-preview-text {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    min-width: 150px;
+}
+
+.lei-editor-color-picker-grid {
+    margin-bottom: 20px;
+}
+
+.lei-editor-color-picker-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.lei-editor-color-option {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.lei-editor-color-option:hover {
+    transform: scale(1.1);
+    border-color: #007bff;
+}
+
+.lei-editor-color-option.selected {
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.3);
+}
+
+.lei-editor-color-picker-custom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.lei-editor-color-picker-custom label {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.lei-editor-color-custom-input {
+    width: 40px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.lei-editor-color-hex {
+    font-family: monospace;
+    font-size: 14px;
+    color: #666;
+    min-width: 70px;
+}
+
+/* 暗色主题下的颜色选择器样式 */
+.lei-editor-theme-dark .lei-editor-color-preview-text {
+    border-color: #555;
+}
+
+.lei-editor-theme-dark .lei-editor-color-option {
+    border-color: transparent;
+}
+
+.lei-editor-theme-dark .lei-editor-color-option:hover {
+    border-color: #2c6cb0;
+}
+
+.lei-editor-theme-dark .lei-editor-color-option.selected {
+    border-color: #2c6cb0;
+    box-shadow: 0 0 0 2px rgba(44, 108, 176, 0.3);
+}
+
+.lei-editor-theme-dark .lei-editor-color-custom-input {
+    border-color: #555;
+    background-color: #444;
+}
+
+.lei-editor-theme-dark .lei-editor-color-hex {
+    color: #aaa;
+}
+
+.lei-editor-image-edit-dialog .lei-editor-dialog-form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.lei-editor-image-edit-dialog .lei-editor-dialog-form-item {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.lei-editor-image-edit-dialog .lei-editor-dialog-form-item.half {
+    flex: 0 0 calc(50% - 8px);
+}
+
+.lei-editor-image-edit-dialog .lei-editor-dialog-form-item.third {
+    flex: 0 0 calc(33.33% - 10px);
+}
+
+.lei-editor-image-edit-dialog .image-preview-container {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.lei-editor-image-edit-dialog .image-preview {
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    cursor: default;
+}
+
+.lei-editor-image-edit-dialog .file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+
+.lei-editor-image-edit-dialog .file-input-wrapper input[type=file] {
+    position: absolute;
+    left: -9999px;
+}
+
+.lei-editor-image-edit-dialog .file-input-label {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #f8f8f8;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.lei-editor-image-edit-dialog .file-input-label:hover {
+    background-color: #e9e9e9;
+}
+
+.lei-editor-image-edit-dialog .button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.lei-editor-image-edit-dialog .button-group button {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #f8f8f8;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.lei-editor-image-edit-dialog .button-group button:hover {
+    background-color: #e9e9e9;
+}
+
+.lei-editor-image-edit-dialog .button-group button.danger {
+    background-color: #f44336;
+    color: white;
+    border-color: #f44336;
+}
+
+.lei-editor-image-edit-dialog .button-group button.danger:hover {
+    background-color: #d32f2f;
+}
+
+/* 暗色主题下的图片编辑对话框样式 */
+.lei-editor-theme-dark.lei-editor-image-edit-dialog .lei-editor-dialog-content {
+    background-color: #333;
+    color: #f0f0f0;
+}
+
+.lei-editor-theme-dark.lei-editor-image-edit-dialog .image-preview-container {
+    background-color: #444;
+    border-color: #555;
+}
+
+.lei-editor-theme-dark.lei-editor-image-edit-dialog .file-input-label {
+    background-color: #444;
+    border-color: #555;
+    color: #f0f0f0;
+}
+
+.lei-editor-theme-dark.lei-editor-image-edit-dialog .file-input-label:hover {
+    background-color: #555;
+}
+
+.lei-editor-theme-dark.lei-editor-image-edit-dialog .button-group button {
+    background-color: #444;
+    border-color: #555;
+    color: #f0f0f0;
+}
+
+.lei-editor-theme-dark.lei-editor-image-edit-dialog .button-group button:hover {
+    background-color: #555;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .lei-editor-toolbar {
+        padding: 5px;
+    }
+    
+    .lei-editor-toolbar-button {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .lei-editor-toolbar-separator {
+        height: 24px;
+        margin: 0 3px;
+    }
+    
+    .lei-editor-content {
+        padding: 10px;
+        font-size: 16px; /* 移动端字体大一些 */
+    }
+    
+    .lei-editor-dialog-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .lei-editor-dialog-form {
+        padding: 15px;
+    }
+    
+    .lei-editor-dialog-buttons {
+        padding: 10px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .lei-editor-toolbar-button {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .lei-editor-content {
+        padding: 8px;
+    }
+    
+    .lei-editor-dialog-form {
+        padding: 10px;
+    }
+    
+    .lei-editor-dialog-buttons {
+        padding: 8px 10px;
+    }
+    
+    .lei-editor-dialog-button {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
+/* 代码块样式 */
+.lei-editor-content pre {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 16px 0;
+    overflow-x: auto;
+    font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', 'Menlo', monospace;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #24292e;
+    position: relative;
+}
+
+.lei-editor-content pre::before {
+    content: "代码块";
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #007bff;
+    color: white;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-bottom-left-radius: 4px;
+    border-top-right-radius: 5px;
+    font-weight: 500;
+}
+
+.lei-editor-content pre code {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+    white-space: pre;
+    word-break: normal;
+}
+
+/* 不同语言的代码块标签 */
+.lei-editor-content pre[class*="language-"]::before {
+    content: attr(class);
+    background-color: #6c757d;
+}
+
+.lei-editor-content pre.language-javascript::before {
+    content: "JavaScript";
+    background-color: #f1e05a;
+    color: #24292e;
+}
+
+.lei-editor-content pre.language-html::before {
+    content: "HTML";
+    background-color: #e34c26;
+}
+
+.lei-editor-content pre.language-css::before {
+    content: "CSS";
+    background-color: #563d7c;
+}
+
+.lei-editor-content pre.language-php::before {
+    content: "PHP";
+    background-color: #4f5d95;
+}
+
+.lei-editor-content pre.language-python::before {
+    content: "Python";
+    background-color: #3572a5;
+}
+
+.lei-editor-content pre.language-java::before {
+    content: "Java";
+    background-color: #b07219;
+}
+
+.lei-editor-content pre.language-cpp::before {
+    content: "C++";
+    background-color: #f34b7d;
+}
+
+.lei-editor-content pre.language-c::before {
+    content: "C";
+    background-color: #555555;
+}
+
+.lei-editor-content pre.language-sql::before {
+    content: "SQL";
+    background-color: #336791;
+}
+
+/* 代码块语法高亮基础样式 */
+.lei-editor-content pre .token.comment,
+.lei-editor-content pre .token.prolog,
+.lei-editor-content pre .token.doctype,
+.lei-editor-content pre .token.cdata {
+    color: #6a737d;
+}
+
+.lei-editor-content pre .token.punctuation {
+    color: #24292e;
+}
+
+.lei-editor-content pre .token.property,
+.lei-editor-content pre .token.tag,
+.lei-editor-content pre .token.boolean,
+.lei-editor-content pre .token.number,
+.lei-editor-content pre .token.constant,
+.lei-editor-content pre .token.symbol,
+.lei-editor-content pre .token.deleted {
+    color: #005cc5;
+}
+
+.lei-editor-content pre .token.selector,
+.lei-editor-content pre .token.attr-name,
+.lei-editor-content pre .token.string,
+.lei-editor-content pre .token.char,
+.lei-editor-content pre .token.builtin,
+.lei-editor-content pre .token.inserted {
+    color: #032f62;
+}
+
+.lei-editor-content pre .token.operator,
+.lei-editor-content pre .token.entity,
+.lei-editor-content pre .token.url,
+.lei-editor-content pre .token.variable {
+    color: #d73a49;
+}
+
+.lei-editor-content pre .token.atrule,
+.lei-editor-content pre .token.attr-value,
+.lei-editor-content pre .token.function,
+.lei-editor-content pre .token.class-name {
+    color: #6f42c1;
+}
+
+.lei-editor-content pre .token.keyword {
+    color: #d73a49;
+}
+
+.lei-editor-content pre .token.regex,
+.lei-editor-content pre .token.important {
+    color: #e36209;
+}
+
+/* 暗色主题下的代码块样式 */
+.lei-editor-theme-dark .lei-editor-content pre {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre::before {
+    background-color: #4299e1;
+    color: #1a202c;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre[class*="language-"]::before {
+    background-color: #718096;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre .token.comment,
+.lei-editor-theme-dark .lei-editor-content pre .token.prolog,
+.lei-editor-theme-dark .lei-editor-content pre .token.doctype,
+.lei-editor-theme-dark .lei-editor-content pre .token.cdata {
+    color: #a0aec0;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre .token.punctuation {
+    color: #e2e8f0;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre .token.property,
+.lei-editor-theme-dark .lei-editor-content pre .token.tag,
+.lei-editor-theme-dark .lei-editor-content pre .token.boolean,
+.lei-editor-theme-dark .lei-editor-content pre .token.number,
+.lei-editor-theme-dark .lei-editor-content pre .token.constant,
+.lei-editor-theme-dark .lei-editor-content pre .token.symbol,
+.lei-editor-theme-dark .lei-editor-content pre .token.deleted {
+    color: #63b3ed;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre .token.selector,
+.lei-editor-theme-dark .lei-editor-content pre .token.attr-name,
+.lei-editor-theme-dark .lei-editor-content pre .token.string,
+.lei-editor-theme-dark .lei-editor-content pre .token.char,
+.lei-editor-theme-dark .lei-editor-content pre .token.builtin,
+.lei-editor-theme-dark .lei-editor-content pre .token.inserted {
+    color: #68d391;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre .token.operator,
+.lei-editor-theme-dark .lei-editor-content pre .token.entity,
+.lei-editor-theme-dark .lei-editor-content pre .token.url,
+.lei-editor-theme-dark .lei-editor-content pre .token.variable {
+    color: #feb2b2;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre .token.atrule,
+.lei-editor-theme-dark .lei-editor-content pre .token.attr-value,
+.lei-editor-theme-dark .lei-editor-content pre .token.function,
+.lei-editor-theme-dark .lei-editor-content pre .token.class-name {
+    color: #d6bcfa;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre .token.keyword {
+    color: #feb2b2;
+}
+
+.lei-editor-theme-dark .lei-editor-content pre .token.regex,
+.lei-editor-theme-dark .lei-editor-content pre .token.important {
+    color: #fbd38d;
+}
+
+/* 表格编辑工具栏样式 */
+.lei-editor-table-toolbar {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    padding: 5px;
+    z-index: 1000;
+    display: none;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-width: 300px;
+}
+
+.lei-editor-table-toolbar.show {
+    display: flex;
+}
+
+.lei-editor-table-toolbar-button {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #333;
+    transition: all 0.2s;
+}
+
+.lei-editor-table-toolbar-button:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.lei-editor-table-toolbar-button:active {
+    background: #dee2e6;
+}
+
+.lei-editor-table-toolbar-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lei-editor-table-toolbar-button.disabled:hover {
+    background: #f8f9fa;
+    border-color: #ddd;
+}
+
+/* 表格选中状态 */
+.lei-editor-content table.selected {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+.lei-editor-content td.selected,
+.lei-editor-content th.selected {
+    background-color: rgba(0, 123, 255, 0.1) !important;
+}
+
+.lei-editor-content td.selected-multiple,
+.lei-editor-content th.selected-multiple {
+    background-color: rgba(0, 123, 255, 0.2) !important;
+}
+
+/* 表格编辑菜单 */
+.lei-editor-table-context-menu {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 1001;
+    display: none;
+    min-width: 150px;
+}
+
+.lei-editor-table-context-menu.show {
+    display: block;
+}
+
+.lei-editor-table-context-menu-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f8f9fa;
+    font-size: 13px;
+}
+
+.lei-editor-table-context-menu-item:hover {
+    background: #f8f9fa;
+}
+
+.lei-editor-table-context-menu-item:last-child {
+    border-bottom: none;
+}
+
+.lei-editor-table-context-menu-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lei-editor-table-context-menu-item.disabled:hover {
+    background: #fff;
+}
+
+/* 暗色主题下的表格编辑样式 */
+.lei-editor-theme-dark .lei-editor-table-toolbar {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+.lei-editor-theme-dark .lei-editor-table-toolbar-button {
+    background: #4a5568;
+    border-color: #718096;
+    color: #e2e8f0;
+}
+
+.lei-editor-theme-dark .lei-editor-table-toolbar-button:hover {
+    background: #718096;
+    border-color: #a0aec0;
+}
+
+.lei-editor-theme-dark .lei-editor-table-toolbar-button:active {
+    background: #4a5568;
+}
+
+.lei-editor-theme-dark .lei-editor-table-context-menu {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+.lei-editor-theme-dark .lei-editor-table-context-menu-item {
+    border-bottom-color: #4a5568;
+}
+
+.lei-editor-theme-dark .lei-editor-table-context-menu-item:hover {
+    background: #4a5568;
+}
+
+.lei-editor-theme-dark .lei-editor-content table.selected {
+    outline-color: #63b3ed;
+}
+
+.lei-editor-theme-dark .lei-editor-content td.selected,
+.lei-editor-theme-dark .lei-editor-content th.selected {
+    background-color: rgba(99, 179, 237, 0.1) !important;
+}
+
+.lei-editor-theme-dark .lei-editor-content td.selected-multiple,
+.lei-editor-theme-dark .lei-editor-content th.selected-multiple {
+    background-color: rgba(99, 179, 237, 0.2) !important;
+}
+
+/* 工具栏选择器样式 */
+.lei-editor-toolbar-select {
+    width: 80px;
+    height: 25px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 0 8px;
+    background-color: #fff;
+    font-size: 12px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.lei-editor-toolbar-select:hover {
+    border-color: #999;
+    background-color: #f8f8f8;
+}
+
+.lei-editor-toolbar-select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.lei-editor-toolbar-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f5f5f5;
+}
+
+.lei-editor-toolbar-select:disabled:hover {
+    border-color: #ccc;
+    background-color: #f5f5f5;
+}
+
+/* 暗色主题下的工具栏选择器样式 */
+.lei-editor-theme-dark .lei-editor-toolbar-select {
+    border-color: #4a5568;
+    background-color: #2d3748;
+    color: #e2e8f0;
+}
+
+.lei-editor-theme-dark .lei-editor-toolbar-select:hover {
+    border-color: #718096;
+    background-color: #4a5568;
+}
+
+.lei-editor-theme-dark .lei-editor-toolbar-select:focus {
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 2px rgba(99, 179, 237, 0.25);
+}
+
+.lei-editor-theme-dark .lei-editor-toolbar-select:disabled {
+    background-color: #4a5568;
+}
+
+.lei-editor-theme-dark .lei-editor-toolbar-select:disabled:hover {
+    border-color: #4a5568;
+    background-color: #4a5568;
+}

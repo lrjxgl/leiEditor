@@ -1,0 +1,50 @@
+{
+  "name": "lei-editor",
+  "version": "1.0.0",
+  "description": "一个功能丰富的HTML富文本编辑器，支持图片、音频、视频上传，可定制模块，兼容PC和移动端",
+  "main": "src/lei-editor.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev.js",
+    "serve": "node scripts/serve.js"
+  },
+  "keywords": [
+    "editor",
+    "rich-text",
+    "wysiwyg",
+    "html",
+    "javascript",
+    "upload",
+    "image",
+    "video",
+    "audio",
+    "responsive",
+    "mobile"
+  ],
+  "author": "LeiEditor",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/lei-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/lei-editor/issues"
+  },
+  "homepage": "https://github.com/username/lei-editor#readme",
+  "devDependencies": {
+    "express": "^4.18.2",
+    "fs-extra": "^11.1.1",
+    "multer": "^1.4.5-lts.1",
+    "uglify-js": "^3.17.4"
+  },
+  "files": [
+    "src/",
+    "dist/",
+    "examples/",
+    "backend/",
+    "README.md"
+  ],
+  "dependencies": {
+    "js-beautify": "^1.15.4"
+  }
+}
