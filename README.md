@@ -431,5 +431,5 @@ MIT License
 
 如有问题或建议，请通过以下方式联系：
 
-- 邮箱：example@example.com
-- GitHub：https://github.com/username/lei-editor
+- 362606856@qq.com
+- GitHub：https://github.com/lrjxgl/leiEditor
